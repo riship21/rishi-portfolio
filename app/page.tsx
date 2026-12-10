@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Artwork from "@/components/Artwork";
@@ -14,27 +15,35 @@ export default function Home() {
         <div className="hero-haze" aria-hidden="true"/>
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <div className="availability"><span className="availability-light"/> AVAILABLE FOR FULL-TIME ROLES IN 2027</div>
-            <p className="hero-kicker">SOFTWARE ENGINEER AND COMPUTER SCIENCE STUDENT</p>
+            <div className="availability"><span className="availability-light" aria-hidden="true"/> Available for full-time roles in 2027</div>
+            <p className="hero-kicker">Hello, I am</p>
             <h1 id="hero-heading" className="hero-name">Rishi <span>Patel</span></h1>
-            <p className="hero-statement">I build web applications and Python tools, then test how they work.</p>
-            <p className="hero-description">I am completing a Master of Science in Computer Science at UT Knoxville in May 2027. My recent projects include a WebGL2 data explorer, internet routing analysis, and browser extension security tools.</p>
+            <p className="hero-statement">Software engineer and graduate student at UT Knoxville</p>
+            <p className="hero-description">My work includes web applications, Python tools, and software security projects. I am completing my Master of Science in Computer Science in May 2027.</p>
             <div className="hero-actions">
               <Link href="/#work" className="button button-primary">Explore projects <ArrowRight/></Link>
               <a href={person.resume} target="_blank" rel="noopener noreferrer" className="button button-secondary">View resume <ArrowUpRight/></a>
             </div>
-            <div className="hero-socials"><span>FIND ME ON</span><a href={person.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon /></a><a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a><span className="hero-social-line" /></div>
+            <div className="hero-socials"><a href={person.github} target="_blank" rel="noopener noreferrer"><GithubIcon /> GitHub <ArrowUpRight/></a><a href={person.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon /> LinkedIn <ArrowUpRight/></a></div>
           </div>
-          <div className="hero-feature" aria-label="Featured project: OptionSurface">
-            <div className="featured-lift">FEATURED PROJECT <span> / 001</span></div>
-            <div className="feature-window">
-              <div className="window-top"><div className="window-controls"><i/><i/><i/></div><span>Live project preview</span><span className="online-pill"><i/> LIVE</span></div>
-              <div className="window-art"><Artwork slug="optionsurface" compact/></div>
-              <div className="window-overlay"><div><span>FEATURED / FINANCIAL VISUALIZATION</span><h2>OptionSurface</h2><p>Explore sample options volatility data in an interactive 3D view.</p></div><a aria-label="Visit the live OptionSurface demo" href="https://riship21.github.io/OptionSurface/" target="_blank" rel="noopener noreferrer"><ArrowUpRight/></a></div>
+          <figure className="hero-portrait">
+            <div className="portrait-frame">
+              <Image
+                src="/images/rishi-patel-headshot.jpg"
+                alt="Professional portrait of Rishi Patel"
+                width={1254}
+                height={1254}
+                sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 440px, (max-width: 1300px) 40vw, 480px"
+                loading="eager"
+                fetchPriority="high"
+              />
             </div>
-            <div className="feature-caption"><span>JAVASCRIPT  |  WEBGL2  |  GLSL</span><span className="feature-caption-right">INTERACTIVE DEMO <ArrowUpRight/></span></div>
-          </div>
-          <div className="hero-bottom-line"><div className="hero-disciplines"><span>FULL-STACK DEVELOPMENT</span><span>SECURITY</span><span>RESEARCH</span><span>DATA SYSTEMS</span></div><span>SCROLL TO EXPLORE ↓</span></div>
+            <figcaption className="portrait-caption">
+              <div><strong>UT Knoxville</strong><span>Master of Science in Computer Science</span></div>
+              <div className="portrait-graduation"><span>Graduating</span><strong>May 2027</strong></div>
+            </figcaption>
+          </figure>
+          <div className="hero-bottom-line"><div className="hero-disciplines"><span>Web development</span><span>Python</span><span>Software security</span><span>Research</span></div><Link href="/#work">Scroll to projects <span aria-hidden="true">↓</span></Link></div>
         </div>
       </section>
 
