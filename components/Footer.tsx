@@ -6,13 +6,12 @@ export default function Footer() {
   return (
     <footer id="contact" className="site-footer" aria-labelledby="contact-heading">
       <div className="shell footer-inner">
-        <p className="section-eyebrow">05 / CONTACT</p>
+        <p className="section-eyebrow">05 / Contact</p>
         <div className="footer-main">
           <div className="footer-copy">
             <h2 id="contact-heading">Get in touch</h2>
             <p className="footer-description">
-              I am looking for full-time software engineering roles starting in 2027.
-              Reach me by email or connect with me on LinkedIn.
+              Have a question about a project? Reach me by email or connect on LinkedIn.
             </p>
           </div>
           <div className="footer-contact">
